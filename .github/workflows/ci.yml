@@ -95,8 +95,8 @@ jobs:
           STONEPERMS_TEST_MYSQL_PASSWORD: stoneperms-test
         run: python -m unittest discover -s tests -v
 
-  web:
-    name: Web (Node.js ${{ matrix.node-version }})
+  dashboard:
+    name: Dashboard (Node.js ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -114,9 +114,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
-          cache-dependency-path: |
-            api/package-lock.json
-            dashboard/package-lock.json
+          cache-dependency-path: dashboard/package-lock.json
 
       - name: Install dashboard from lockfile
         working-directory: dashboard
@@ -129,6 +127,27 @@ jobs:
       - name: Audit dashboard production dependencies
         working-directory: dashboard
         run: npm audit --omit=dev --audit-level=critical
+
+  api:
+    name: API (Node.js ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version:
+          - "22"
+          - "24"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: api/package-lock.json
 
       - name: Install API from lockfile
         working-directory: api
@@ -154,7 +173,8 @@ jobs:
     name: Container
     needs:
       - plugin
-      - web
+      - dashboard
+      - api
     runs-on: ubuntu-latest
 
     steps:
