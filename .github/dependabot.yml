@@ -17,10 +17,15 @@ updates:
       interval: weekly
     open-pull-requests-limit: 10
     groups:
+      prettier:
+        patterns:
+          - "prettier"
       production-dependencies:
         dependency-type: production
       development-dependencies:
         dependency-type: development
+        exclude-patterns:
+          - "prettier"
 
   - package-ecosystem: npm
     directory: /dashboard
@@ -28,10 +33,15 @@ updates:
       interval: weekly
     open-pull-requests-limit: 10
     groups:
+      prettier:
+        patterns:
+          - "prettier"
       production-dependencies:
         dependency-type: production
       development-dependencies:
         dependency-type: development
+        exclude-patterns:
+          - "prettier"
 
   - package-ecosystem: docker
     directory: /api
