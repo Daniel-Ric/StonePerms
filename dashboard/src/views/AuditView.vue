@@ -124,8 +124,10 @@ useLiveRefresh(() => load({ quiet: true }))
               />
             </td>
             <td data-label="Action">
-              <span class="primary-cell">{{ auditActionLabel(entry.action) }}</span
-              ><span class="secondary-cell mono">{{ entry.action }} · Event #{{ entry.id }}</span>
+              <span class="primary-cell">{{ auditActionLabel(entry.action) }}</span><span
+                class="secondary-cell mono"
+                >{{ entry.action }} · Event #{{ entry.id }}</span
+              >
             </td>
             <td data-label="Operator">{{ entry.actorUsername || 'Plugin principal' }}</td>
             <td data-label="Target">

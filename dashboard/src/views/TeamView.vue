@@ -128,8 +128,9 @@ useLiveRefresh(() => load({ quiet: true }))
         <tbody>
           <tr v-for="member in detail.memberships" :key="member.userId">
             <td data-label="Operator">
-              <span class="primary-cell">{{ member.username }}</span
-              ><span class="secondary-cell">{{ member.userId }}</span>
+              <span class="primary-cell">{{ member.username }}</span><span class="secondary-cell">{{
+                member.userId
+              }}</span>
             </td>
             <td data-label="Role">
               <CustomSelect
