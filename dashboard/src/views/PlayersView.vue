@@ -126,8 +126,7 @@ useLiveRefresh(async () => {
         <PlayerAvatar :server-id="serverId" :player="player" :size="84" />
         <div>
           <h3>{{ player.name || 'Unknown name' }}</h3>
-          <code>{{ player.id }}</code
-          ><small v-if="player.xuid">XUID {{ player.xuid }}</small
+          <code>{{ player.id }}</code><small v-if="player.xuid">XUID {{ player.xuid }}</small
           ><small>{{
             profile ? relativeTime(profile.lastSeenAt) : 'Profile not captured yet'
           }}</small>

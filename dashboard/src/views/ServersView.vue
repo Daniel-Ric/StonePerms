@@ -100,8 +100,10 @@ async function copyCode() {
         </div>
       </dl>
       <footer>
-        <span>{{ server.revokedAt ? 'Credential revoked' : 'Credential active' }}</span
-        ><AppIcon name="arrow" :size="16" /></footer
+        <span>{{ server.revokedAt ? 'Credential revoked' : 'Credential active' }}</span><AppIcon
+          name="arrow"
+          :size="16"
+        /></footer
     ></RouterLink>
   </section>
   <EmptyState

@@ -123,8 +123,7 @@ useLiveRefresh(() => load({ quiet: true }))
           <li v-for="(group, index) in track.groups" :key="group">
             <span>{{ index + 1 }}</span>
             <div>
-              <strong>{{ displayName(group) }}</strong
-              ><small>{{ group }}</small>
+              <strong>{{ displayName(group) }}</strong><small>{{ group }}</small>
             </div>
             <i v-if="index < track.groups.length - 1"></i>
           </li>
@@ -166,8 +165,7 @@ useLiveRefresh(() => load({ quiet: true }))
     ><div class="field">
       <label>{{
         modal === 'rename' ? 'New track name' : modal === 'clone' ? 'Clone name' : 'Track name'
-      }}</label
-      ><input v-model="name" placeholder="staff" @keyup.enter="submit" />
+      }}</label><input v-model="name" placeholder="staff" @keyup.enter="submit" />
     </div>
     <template #footer
       ><button class="button" type="button" @click="modal = ''">Cancel</button

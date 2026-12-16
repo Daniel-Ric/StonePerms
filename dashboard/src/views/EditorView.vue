@@ -406,8 +406,7 @@ watch(
                 <div class="node-meta">
                   <span :class="node.value === 'false' && 'is-negative'">{{
                     node.type === 'permission' ? node.value : titleCase(node.type)
-                  }}</span
-                  ><span v-if="node.priority">priority {{ node.priority }}</span
+                  }}</span><span v-if="node.priority">priority {{ node.priority }}</span
                   ><span v-for="context in node.contexts" :key="`${context.key}:${context.value}`"
                     >{{ context.key }}={{ context.value }}</span
                   ><span v-if="node.expiresAt">expires {{ relativeTime(node.expiresAt) }}</span>
@@ -500,13 +499,13 @@ watch(
           </div>
           <ol v-if="selectedTrack.groups.length" class="track-ladder">
             <li v-for="(groupName, index) in selectedTrack.groups" :key="groupName">
-              <span class="track-index">{{ String(index + 1).padStart(2, '0') }}</span
-              ><span class="track-rail"></span>
+              <span class="track-index">{{ String(index + 1).padStart(2, '0') }}</span><span
+                class="track-rail"
+              ></span>
               <div>
                 <strong>{{
                   groups.find((group) => group.name === groupName)?.displayName || groupName
-                }}</strong
-                ><small>{{ groupName }}</small>
+                }}</strong><small>{{ groupName }}</small>
               </div>
               <div v-if="canEdit" class="table-actions">
                 <button
@@ -617,8 +616,7 @@ watch(
             : draft.type === 'meta'
               ? 'Meta key'
               : 'Permission'
-        }}</label
-        ><CustomSelect
+        }}</label><CustomSelect
           v-if="draft.type === 'permission'"
           v-model="draft.key"
           :options="permissionOptions"
@@ -701,18 +699,15 @@ watch(
     @close="reviewOpen = false"
     ><div class="review-summary">
       <article>
-        <strong>{{ subjectChanges.length }}</strong
-        ><span>Changed subjects</span>
+        <strong>{{ subjectChanges.length }}</strong><span>Changed subjects</span>
       </article>
       <article>
-        <strong>{{ trackChanges.length }}</strong
-        ><span>Changed tracks</span>
+        <strong>{{ trackChanges.length }}</strong><span>Changed tracks</span>
       </article>
       <article>
         <strong>{{
           subjectChanges.reduce((count, subject) => count + subject.nodes.length, 0)
-        }}</strong
-        ><span>Resulting direct nodes</span>
+        }}</strong><span>Resulting direct nodes</span>
       </article>
     </div>
     <div class="change-review">

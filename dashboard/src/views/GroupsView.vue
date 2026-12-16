@@ -126,8 +126,7 @@ useLiveRefresh(() => load({ quiet: true }))
     <div v-else-if="groups.length" class="group-directory">
       <article v-for="group in groups" :key="group.name" class="group-row is-compact">
         <div class="group-weight">
-          <strong>{{ group.weight }}</strong
-          ><span>Weight</span>
+          <strong>{{ group.weight }}</strong><span>Weight</span>
         </div>
         <div class="group-identity">
           <span class="eyebrow">{{

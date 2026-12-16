@@ -235,8 +235,7 @@ watch(
                 :size="30"
               />
               <div>
-                <strong>{{ store.user?.username }}</strong
-                ><small>{{ accountRole }}</small>
+                <strong>{{ store.user?.username }}</strong><small>{{ accountRole }}</small>
               </div>
               <AppIcon class="operator-chevron" name="chevron" :size="14" />
             </button>
